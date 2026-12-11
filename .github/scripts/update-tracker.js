@@ -9,6 +9,11 @@ const commentBody = process.env.COMMENT_BODY || "";
 const issueTitleEnv = process.env.ISSUE_TITLE || "";
 
 const octokit = new Octokit({ auth: token });
+octokit.hook.before("request", (options) => {
+  options.headers = options.headers || {};
+  delete options.headers["X-GitHub-Api-Version"];
+  options.headers["x-github-api-version"] = "2026-03-10";
+});
 const [owner, repo] = repoName.split("/");
 
 // Markers to identify bot comments
